@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "trailErase": false,
+  "eraseMs": 600,
+  "dimmer": false,
+  "dimPercent": 35,
+  "vignette": false,
+  "vignettePercent": 65,
+  "fadeOut": false,
+  "scaleDown": false,
+  "speed": 530,
+  "count": 320,
+  "spread": 160,
+  "size": 1,
+  "tail": 1280,
+  "brightness": 0.55,
+  "scale": 0.68,
+  "guide": false,
+  "palette": 0,
+  "start": 145,
+  "end": 580,
+  "path": []
+}
+

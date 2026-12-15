@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shooting Star • PixiJS</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+    }
+    main,
+    canvas,
+    nav {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+    main {
+      overflow: hidden;
+    }
+    canvas {
+      cursor: crosshair;
+      touch-action: none;
+    }
+    nav {
+      top: auto;
+      bottom: 5%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      background: #161637bb;
+      border: 1px solid #ffffff35;
+      border-radius: 40px;
+      padding: 6px;
+      gap: 4px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 6px 28px #09062b55;
+    }
+    button {
+      background: none;
+      color: white;
+      border: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      width: clamp(30px, 5.2vh, 48px);
+      aspect-ratio: 1;
+      cursor: pointer;
+      padding: 0;
+    }
+    button:hover {
+      background: #ffffff21;
+    }
+    #play {
+      background: white;
+      color: #302551;
+    }
+    svg {
+      width: 48%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    i {
+      width: 53%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: conic-gradient(
+        #ff839c,
+        #ffe986,
+        #79ffcd,
+        #60cdff,
+        #bd82ff,
+        #ff839c
+      );
+      border: 2px solid white;
+    }
+    b {
+      height: 22px;
+      width: 1px;
+      background: #ffffff38;
+      margin: 0 3px;
+    }
+
+    button[aria-pressed="true"] {
+      background: #a567ff;
+    }
+    output {
+      position: fixed;
+      top: 6%;
+      left: 50%;
+      transform: translateX(-50%);
+      font: 14px system-ui;
+      color: white;
+      background: #19143acc;
+      padding: 9px 16px;
+      border-radius: 20px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .dg.main {
+      margin-right: 10px !important;
+    }
+    .dg .property-name {
+      width: 43% !important;
+    }
+    .dg .c {
+      width: 57% !important;
+    }
+
+    #curveLayer {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: 100%;
+      stroke: none;
+      touch-action: none;
+      cursor: crosshair;
+      background: #24154844;
+    }
+    #curveLayer circle {
+      cursor: grab;
+    }
+    #curveLayer:not(.active),
+    #tools[hidden],
+    main.editing nav {
+      display: none;
+    }
+    #tools {
+      position: absolute;
+      bottom: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+      padding: 6px;
+      background: #211939eb;
+      border-radius: 24px;
+    }
+    #tools button {
+      width: auto;
+      aspect-ratio: auto;
+      padding: 9px 13px;
+      border-radius: 18px;
+      font: bold 13px system-ui;
+      white-space: nowrap;
+    }
+    #apply {
+      background: #9750ea;
+    }
+    #tools button:disabled {
+      opacity: 0.45;
+    }
+    @media (max-width: 600px) {
+      #tools button {
+        padding: 8px;
+        font-size: 12px;
+      }
+      output {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <main>
+    <svg id="curveLayer" viewBox="0 0 1920 1080"></svg>
+    <div id="tools" hidden>
+      <button id="cancel">Cancel</button><button id="remove">Delete</button
+      ><button id="clear">Clear</button><button id="apply">Apply path</button>
+    </div>
+    <nav>
+      <button id="play" title="Pause"></button>
+      <button id="reset" title="Replay">
+        <svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" /></svg>
+      </button>
+      <b></b>
+      <button id="pen" title="Draw path" aria-pressed="false">
+        <svg viewBox="0 0 24 24">
+          <path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4" />
+        </svg>
+      </button>
+      <button id="curve" title="Edit Bézier path" aria-pressed="false">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 18C3 2 21 22 21 6M3 18V5M21 6v13" />
+          <circle cx="3" cy="5" r="2" />
+          <circle cx="21" cy="19" r="2" />
+        </svg>
+      </button>
+      <button id="color" title="Change palette"><i></i></button>
+      <button id="full" title="Fullscreen">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5" />
+        </svg>
+      </button>
+    </nav>
+  </main>
+  <output hidden>Drag to draw a path</output>
+  <script type="module" src="/main.ts"></script>
+</html>

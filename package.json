@@ -1,0 +1,22 @@
+{
+  "name": "star-trail",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 3000 --strictPort",
+    "build": "npm run build:lib && tsc --noEmit && vite build",
+    "build:lib": "tsc -p particle-tail",
+    "pack:lib": "npm run build:lib && npm pack ./particle-tail"
+  },
+  "dependencies": {
+    "dat.gui": "^0.7.9",
+    "pixi.js": "^8.9.0"
+  },
+  "devDependencies": {
+    "@types/dat.gui": "^0.7.13",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2",
+    "vite": "^7.0.0"
+  }
+}
