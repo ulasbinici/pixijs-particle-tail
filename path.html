@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Path Studio</title>
+  <link rel="stylesheet" href="./path-editor/style.css" />
+  <header>
+    <strong
+      ><svg viewBox="0 0 32 32">
+        <path d="M4 24C20 24 12 8 28 8" />
+        <circle cx="4" cy="24" r="3" />
+        <circle cx="28" cy="8" r="3" /></svg
+      >Path Studio</strong
+    >
+    <button id="import">Import</button
+    ><input hidden id="file" type="file" accept=".json,application/json" />
+    <button id="export">Export JSON</button>
+    <button id="cancel" hidden>Cancel</button>
+    <button id="apply" hidden>Apply path</button>
+  </header>
+  <main>
+    <section>
+      <nav>
+        <button id="modify" title="Move or scale the entire path (M)">
+          Modify</button
+        ><button id="fitPath" title="Center the entire path">Fit path</button
+        ><button id="axes" aria-pressed="true">Axes</button
+        ><button id="home" title="Reset zoom and pan">100%</button
+        ><button id="zoom" hidden>Fit handles</button
+        ><button id="undo" title="Undo (Ctrl+Z)">Undo</button
+        ><button id="reverse">Reverse</button><button id="remove">Delete</button
+        ><button id="clear">Clear</button>
+      </nav>
+      <div id="frame"><svg id="curveLayer" viewBox="0 0 1920 1080"></svg></div>
+      <footer>
+        <span id="coords">X 0 · Y 0</span><output></output
+        ><span id="count"></span>
+      </footer>
+    </section>
+    <aside>
+      <h2>Path tools</h2>
+      <div id="shapes">
+        <button id="free">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 21l1-5L17 3l4 4L8 20zM14 6l4 4" /></svg
+          >Freehand
+        </button>
+        <button id="bezier">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 19C3 4 21 20 21 5M3 19V4M21 5v15" />
+            <circle cx="3" cy="4" r="2" />
+            <circle cx="21" cy="20" r="2" /></svg
+          >Bézier
+        </button>
+      </div>
+      <div id="params" hidden></div>
+      <h2>Refine</h2>
+      <label>Tolerance <span id="px"></span></label>
+      <input
+        type="range"
+        aria-label="Tolerance"
+        id="tolerance"
+        min="0"
+        max="50"
+        value="5"
+      />
+      <button id="optimize">Optimize path</button>
+      <label>Corner smoothing <span id="percent"></span></label>
+      <input
+        type="range"
+        aria-label="Corner smoothing"
+        id="smooth"
+        min="0"
+        max="100"
+        value="85"
+      />
+      <button id="round">Smooth path</button>
+      <label><input id="points" type="checkbox" />Show points</label>
+      <button id="restore">Restore original</button>
+    </aside>
+  </main>
+  <script type="module" src="./path-editor/editor.ts"></script>
+</html>

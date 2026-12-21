@@ -48,9 +48,10 @@ function renderer(root: Container, initial: ReturnType<typeof decode>) {
     flight.addChild(s);
     return s;
   }
-  let key = "";
-  let stripe = ribbon(settings.colors ?? palettes[palette]);
-  key = (settings.colors ?? palettes[palette]).join();
+  const initialColors = settings.colors ?? palettes[palette];
+  let stripe = ribbon(initialColors, settings.taper);
+  let key = initialColors.join();
+  let lastTaper = settings.taper;
   const points = Array.from({ length: 120 }, () => new Point());
   const glow = new MeshRope({
     points,
@@ -104,9 +105,10 @@ function renderer(root: Container, initial: ReturnType<typeof decode>) {
     dimmer.alpha = settings.dimmer ? settings.dimPercent / 100 : 0;
     vignette.alpha = settings.vignette ? settings.vignettePercent / 100 : 0;
     const colors = settings.colors ?? palettes[palette];
-    if (key !== colors.join()) {
+    if (lastTaper !== settings.taper || key !== colors.join()) {
       const old = stripe;
-      stripe = ribbon(colors);
+      lastTaper = settings.taper;
+      stripe = ribbon(colors, lastTaper);
       trail.texture = stripe;
       key = colors.join();
       old.destroy(true);
@@ -264,6 +266,7 @@ function renderer(root: Container, initial: ReturnType<typeof decode>) {
         start,
         end,
         palette,
+        smoothing: route?.smoothing,
         anchors: route?.anchors?.map((a) => [...a]),
         path: route?.anchors
           ? []
@@ -286,7 +289,14 @@ export class ParticleTail extends Container {
   private generation = 0;
   constructor(config: Partial<Preset> = {}, images: TailImages = {}) {
     super();
-    this.engine = renderer(this, decode({ ...defaults, ...config }));
+    this.engine = renderer(
+      this,
+      decode({
+        ...defaults,
+        ...config,
+        taper: config.taper ?? (config.widenTail ? 100 : defaults.taper),
+      }),
+    );
     this.useImages({ ...config.textures, ...images });
   }
   private useImages(images: TailImages) {
@@ -329,7 +339,13 @@ export class ParticleTail extends Container {
     this.engine.setPalette(index);
   }
   setConfig(config: Partial<Preset>) {
-    this.engine.configure(decode({ ...defaults, ...config }));
+    this.engine.configure(
+      decode({
+        ...defaults,
+        ...config,
+        taper: config.taper ?? (config.widenTail ? 100 : defaults.taper),
+      }),
+    );
     if (config.textures) this.useImages(config.textures);
   }
   exportConfig() {

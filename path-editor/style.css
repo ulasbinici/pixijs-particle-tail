@@ -1,0 +1,323 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #f3f2ff;
+  background: #10111c;
+  font: 14px system-ui;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  --border: #353649;
+  --mint: #73ebd5;
+}
+header,
+nav,
+footer,
+strong,
+button,
+label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  background: #191b2a;
+}
+strong {
+  font-size: 18px;
+  letter-spacing: -0.6px;
+  margin-right: auto;
+}
+strong svg {
+  color: var(--mint);
+  width: 30px;
+}
+button {
+  font: 600 13px system-ui;
+  color: inherit;
+  background: #292c40;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 9px 13px;
+  cursor: pointer;
+  justify-content: center;
+  white-space: nowrap;
+}
+button:hover {
+  background: #3b405d;
+}
+button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+button[aria-pressed="true"] {
+  color: var(--mint);
+  border-color: #4ca79a;
+  background: #1a393b;
+}
+#apply,
+body.solo #export {
+  color: #103630;
+  background: var(--mint);
+}
+[hidden] {
+  display: none;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 252px;
+  flex: 1;
+  min-height: 0;
+}
+section {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+}
+nav {
+  padding: 12px;
+  justify-content: center;
+  overflow: auto;
+}
+nav button {
+  background: transparent;
+}
+b {
+  height: 20px;
+  border-right: 1px solid var(--border);
+}
+nav svg,
+strong svg,
+#shapes svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+strong svg {
+  width: 29px;
+}
+#frame {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  margin: 0 14px;
+}
+#curveLayer {
+  width: min(100cqw, 177.777cqh);
+  aspect-ratio: 16/9;
+  touch-action: none;
+  cursor: crosshair;
+  border-radius: 10px;
+  outline: 1px solid #454760;
+  background:
+    radial-gradient(#ffffff22 1px, transparent 1px) center/19px 19px,
+    radial-gradient(ellipse at center, #292847, #18192c);
+}
+#curveLayer circle[data-i] {
+  cursor: grab;
+}
+footer {
+  justify-content: space-between;
+  padding: 14px 18px;
+  color: #babcd6;
+  font-size: 13px;
+}
+#count,
+label span {
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-left: auto;
+}
+aside {
+  border-left: 1px solid var(--border);
+  padding: 0 16px 18px;
+  background: #191b2a;
+  overflow: auto;
+}
+h2 {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  color: #acb1cc;
+  margin: 20px 0 12px;
+}
+#shapes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+#shapes button {
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+#shapes svg {
+  height: 30px;
+  width: 70px;
+  stroke: #a69bff;
+  stroke-width: 3;
+}
+aside > button {
+  width: 100%;
+}
+label {
+  margin: 14px 0 9px;
+  font-size: 13px;
+}
+input {
+  accent-color: var(--mint);
+}
+input[type="range"] {
+  width: 100%;
+  margin: 0 0 10px;
+}
+@media (max-width: 820px) {
+  nav {
+    justify-content: start;
+  }
+  button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  header {
+    padding: 8px;
+    gap: 4px;
+  }
+  strong {
+    font-size: 14px;
+  }
+  strong svg {
+    display: none;
+  }
+}
+@media (max-width: 660px) and (orientation: portrait) {
+  main {
+    grid-template-columns: 1fr;
+    grid-template-rows: 46% 54%;
+  }
+  #shapes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  footer {
+    font-size: 11px;
+    padding: 8px;
+  }
+  aside {
+    border-top: 1px solid var(--border);
+  }
+}
+#params {
+  border-block: 1px solid var(--border);
+  margin-top: 14px;
+  padding: 12px 0 5px;
+}
+#params h2 {
+  margin: 0;
+  color: var(--mint);
+}
+#params label {
+  margin: 8px 0 2px;
+  font-size: 12px;
+}
+#params input[type="number"] {
+  margin-left: auto;
+  width: 66px;
+  padding: 3px 5px;
+  color: var(--mint);
+  background: #111320;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font: 12px system-ui;
+}
+#params input[type="range"] {
+  margin: 0;
+}
+#params button {
+  width: 100%;
+  margin-top: 6px;
+  font-size: 12px;
+  padding: 6px;
+}
+#shapes button[aria-pressed="true"] svg {
+  stroke: var(--mint);
+}
+#shapes :is(#free, #bezier) svg {
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  height: 26px;
+  margin: 2px;
+}
+#curveLayer .marker {
+  pointer-events: none;
+  stroke: #17172b;
+  stroke-width: 4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#curveLayer .marker.finish {
+  fill: #17172b;
+  stroke: none;
+}
+body:not(.solo) {
+  background: #10111cb8;
+}
+body:not(.solo) #curveLayer {
+  background: radial-gradient(#ffffff33 1px, transparent 1px) center/19px 19px;
+}
+body:not(.solo) #curveLayer rect {
+  fill: transparent;
+}
+#coords {
+  color: #bbd1ef;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#home {
+  min-width: 64px;
+  color: var(--mint);
+}
+#curveLayer > path,
+#curveLayer > circle,
+#curveLayer rect {
+  vector-effect: non-scaling-stroke;
+}
+#curveLayer > path[stroke="#060818"] {
+  stroke-width: 5;
+}
+#curveLayer > path[stroke="#7af4df"] {
+  stroke-width: 2.5;
+}
+#curveLayer > circle,
+#curveLayer rect,
+#curveLayer > path[stroke="#afa4ff"] {
+  stroke-width: 1.5;
+}
+@media (max-width: 950px) {
+  nav {
+    justify-content: start;
+  }
+  footer output {
+    display: none;
+  }
+}
+#curveLayer,
+footer {
+  user-select: none;
+}
+nav {
+  justify-content: safe center;
+}
+#modify[aria-pressed="true"] {
+  background: #215451;
+}
+#curveLayer [data-action="move"] {
+  fill: #77ffe50d;
+}

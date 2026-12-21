@@ -2,6 +2,7 @@ import { Point } from "pixi.js";
 import { cubicPath, motionPath } from "./path.js";
 export const defaults = {
   version: 1,
+  taper: -100,
   trailErase: false,
   eraseMs: 600,
   dimmer: false,
@@ -25,13 +26,17 @@ export const defaults = {
 };
 
 export type Preset = Omit<typeof defaults, "path"> & {
+  /** @deprecated Use taper instead. */
+  widenTail?: boolean;
   colors?: string[];
   textures?: { star?: string; particles?: string[] };
   anchors?: number[][];
+  smoothing?: number;
   path: number[][];
 };
 export const maxPoints = 10000;
 export const limits = {
+  taper: [-100, 500, 1],
   eraseMs: [50, 3000, 10],
   dimPercent: [0, 100, 1],
   vignettePercent: [0, 100, 1],
@@ -53,6 +58,7 @@ function within(n: unknown, min: number, max: number): n is number {
 export function decode(data: unknown) {
   valid(data && typeof data === "object");
   const p = {
+    taper: "widenTail" in data && data.widenTail === true ? 100 : -100,
     trailErase: false,
     eraseMs: 600,
     dimmer: false,
@@ -61,8 +67,11 @@ export function decode(data: unknown) {
     vignettePercent: 65,
     ...data,
   } as Preset;
-  const { trailErase, eraseMs, colors, textures } = p;
-  valid(typeof trailErase === "boolean");
+  const { taper, trailErase, eraseMs, colors, textures } = p;
+  valid(
+    (p.widenTail === undefined || typeof p.widenTail === "boolean") &&
+      typeof trailErase === "boolean",
+  );
   if (colors !== undefined)
     valid(
       Array.isArray(colors) &&
@@ -101,8 +110,8 @@ export function decode(data: unknown) {
     valid(
       Array.isArray(pair) &&
         pair.length === 2 &&
-        within(pair[0], 0, 1920) &&
-        within(pair[1], 0, 1080),
+        within(pair[0], -100000, 100000) &&
+        within(pair[1], -100000, 100000),
     );
     return new Point(pair[0], pair[1]);
   });
@@ -117,13 +126,17 @@ export function decode(data: unknown) {
       valid(
         Array.isArray(a) &&
           a.length === 6 &&
-          a.every((v, i) => within(v, 0, i % 2 ? 1080 : 1920)),
+          a.every((v) => within(v, -100000, 100000)),
       );
   }
+  valid(
+    p.smoothing === undefined ||
+      (points.length >= 2 && within(p.smoothing, 0, 100)),
+  );
   const route = p.anchors
     ? cubicPath(p.anchors)
     : points.length
-      ? motionPath(points)
+      ? motionPath(points, undefined, p.smoothing)
       : undefined;
   valid(!route || route.length >= 20);
   const {
@@ -142,6 +155,7 @@ export function decode(data: unknown) {
   return {
     textures,
     values: {
+      taper,
       trailErase,
       eraseMs,
       colors: colors?.slice(),

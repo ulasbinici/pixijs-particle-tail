@@ -72,20 +72,24 @@ export function spark(c: Ctx) {
   }
   c.fill();
 }
-export function ribbon(colors: string[]) {
-  return paint(1024, 128, (c) => {
+export function ribbon(colors: string[], taper: number) {
+  const base = Math.min(taper, 100);
+  const extra = Math.max(0, taper - 100) * 1.06;
+  const center = 64 + Math.ceil(extra / 2);
+  return paint(1024, center * 2, (c) => {
     for (let x = 0; x < 1024; x++) {
       const t = x / 1024,
-        w = 6 + 78 * Math.sin(t * 2.55);
-      c.globalAlpha = t ** 0.65;
+        profile = taper > 0 ? 12 + 106 * (1 - t) : 6 + 78 * Math.sin(t * 2.55),
+        w = 64 + ((profile - 64) * Math.abs(base)) / 100 + extra * (1 - t);
+      c.globalAlpha = t ** (0.535 - 0.00115 * base);
       c.fillStyle = ramp(
-        c.createLinearGradient(0, 64 - w / 2, 0, 64 + w / 2),
+        c.createLinearGradient(0, center - w / 2, 0, center + w / 2),
         ...colors,
       );
-      c.fillRect(x, 64 - w / 2, 1, w);
+      c.fillRect(x, center - w / 2, 1, w);
       c.fillStyle = "#ffffff66";
       for (const f of [-0.45, -0.16, 0.17, 0.45])
-        c.fillRect(x, 64 + w * f, 1, 2);
+        c.fillRect(x, center + w * f, 1, 2);
     }
   });
 }

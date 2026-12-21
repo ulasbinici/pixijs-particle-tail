@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "taper": -100,
   "trailErase": false,
   "eraseMs": 600,
   "dimmer": false,
@@ -21,4 +22,3 @@
   "end": 580,
   "path": []
 }
-

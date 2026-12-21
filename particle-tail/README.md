@@ -57,3 +57,6 @@ The tail retracts along the path after the head arrives. The head stays in place
 Use 2–16 hex colors in #RRGGBB format. When colors is absent, palette selects a built-in gradient by index (0–2). Use `effect.setPalette(1)` to switch back to a built-in palette.
 
 URLs use Pixi Assets and resolve relative to the host page. After passing URLs to the constructor or setConfig, await effect.ready before playing. Handle rejected loads in your app. The second constructor argument accepts Texture instances, URLs or a mix of both and overrides matching JSON entries. Each emitted particle randomly selects one texture. Only string paths are exported. Omit textures in setConfig to keep the current assets or pass an empty textures object to reset them. The host manages the Pixi Assets cache.
+Use `taper` from -100 to 500. Above 100, the head width stays fixed while the trailing end expands. Negative values narrow the trailing end, zero keeps a constant width, and positive values widen it. Legacy `widenTail` values map to -100 (false) and 100 (true).
+
+Freehand presets can specify `smoothing` from 0 to 100. The runtime interpolates the saved controls with a centripetal Catmull–Rom curve and samples by arc length. Zero gives straight segments. Omitting the field retains legacy Chaikin smoothing. Simplification runs only in the editor.
